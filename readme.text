@@ -1,0 +1,101 @@
+📊 Orders Data Cleaning and Analysis Project
+
+This project features a Python script utilizing the Pandas and NumPy libraries to perform advanced data preprocessing and cleaning tasks on a real-world dataset (Orders_with_issues.csv).
+
+✨ Key Project Objectives
+
+Data Quality: Handling missing values, and converting incorrect data types.
+
+Feature Engineering: Creating new, valuable columns for deeper analysis (e.g., Delivery Status and Total Revenue).
+
+Standardization: Unifying inconsistent text and numeric formats.
+
+🛠️ Prerequisites
+
+To run the script successfully, the following libraries must be installed in your Python environment:
+
+pip install pandas numpy
+
+
+📂 File Structure
+
+File
+
+Description
+
+Orders_with_issues.csv
+
+Input File: Contains the original data requiring cleaning.
+
+data_cleaning_script.py
+
+Code File: The main script performing all cleaning and processing logic.
+
+cleaned_orders_final.csv
+
+Output File: Created after the cleaning process is complete, containing the final, clean dataset.
+
+🚀 How to Run
+
+Save both files (Orders_with_issues.csv and data_cleaning_script.py) in the same directory.
+
+Open your Terminal or Command Prompt within that directory.
+
+Execute the script using the following command:
+
+python data_cleaning_script.py
+
+
+The script will display statistical summaries during execution and save the cleaned data upon completion.
+
+⚙️ Summary of Cleaning Steps Implemented
+
+The data was processed using Pandas best practices (Vectorized Operations) following these steps:
+
+Step
+
+Affected Columns
+
+Details
+
+Type Conversion
+
+OrderDate, ShippedDate
+
+Converted columns to datetime using errors='coerce' to handle invalid dates.
+
+Numeric Cleaning
+
+ShippingCost
+
+Converted the column to a numeric type, treating non-numeric entries as NaN, and enforcing non-negative values.
+
+Key Imputation
+
+OrderID, CustomerID
+
+Used ffill for OrderID and assigned 'Unknown' to missing CustomerID.
+
+Cost Imputation
+
+ShippingCost
+
+Missing values were filled using the mean of the existing non-null shipping costs.
+
+Name Unification
+
+ShippingCompany
+
+Standardized inconsistently written company names (e.g., "Kiwilytics") using str.contains(..., case=False).
+
+Delivery Status
+
+DeliveryStatus
+
+Created a column based on shipping duration (ShippedDate - OrderDate), classifying orders as Late (if over 15 days) or OnTime.
+
+Geographic Tagging
+
+isDomestic
+
+Created a column to classify orders as Yes or No based on a predefined list of domestic countries using the efficient .isin() method
